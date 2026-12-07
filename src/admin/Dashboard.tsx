@@ -55,7 +55,7 @@ export default function AdminDashboard() {
       </div>
       <div className="grid lg:grid-cols-2 gap-8">
         <section>
-          <h2 className="font-display font-bold text-white text-2xl uppercase mb-4">Recent contact</h2>
+          <h4 className="font-display font-bold text-white text-2xl uppercase mb-4">Recent contact</h4>
           {data.recentContacts.length === 0 ? (
             <p className="text-steel text-sm bg-card border border-border-dark px-5 py-8">No contact submissions.</p>
           ) : (
@@ -76,7 +76,7 @@ export default function AdminDashboard() {
           )}
         </section>
         <section>
-          <h2 className="font-display font-bold text-white text-2xl uppercase mb-4">Recent RFQ</h2>
+          <h4 className="font-display font-bold text-white text-2xl uppercase mb-4">Recent RFQ</h4>
           {data.recentRfqs.length === 0 ? (
             <p className="text-steel text-sm bg-card border border-border-dark px-5 py-8">No RFQ submissions.</p>
           ) : (

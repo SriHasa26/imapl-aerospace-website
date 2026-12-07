@@ -71,12 +71,12 @@ export default function LeadershipProfileModal({ person, onClose, portraitFocus 
           )}
           <div className="leader-profile-copy">
             <div className="font-mono text-[11px] text-cyan uppercase tracking-widest">{person.title}</div>
-            <h3 id={titleId} className="font-display font-bold text-white text-2xl lg:text-3xl uppercase mt-1 mb-6">
+            <h4 id={titleId} className="font-display font-bold text-white text-2xl lg:text-3xl uppercase mt-1 mb-6">
               {person.name}
-            </h3>
+            </h4>
             {paragraphs.length > 0 && (
               <section className="mb-6">
-                <h4 className="font-mono text-[11px] text-orange uppercase tracking-widest mb-3">Professional Background</h4>
+                <h3 className="font-mono text-[11px] text-orange uppercase tracking-widest mb-3">Professional Background</h3>
                 {paragraphs.map((paragraph, index) => (
                   <p key={index} className="text-steel text-sm leading-relaxed mb-3 last:mb-0">
                     {paragraph}

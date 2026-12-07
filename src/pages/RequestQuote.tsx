@@ -296,7 +296,7 @@ export default function RequestQuote({ navigate }: Props) {
             </svg>
           </div>
           <div className="font-mono text-xs text-cyan uppercase tracking-widest mb-4">Request Submitted</div>
-          <h1 className="font-display font-bold text-white text-4xl sm:text-5xl uppercase mb-4">Quote Request Received</h1>
+          <h2 className="font-display font-bold text-white text-4xl sm:text-5xl uppercase mb-4">Quote Request Received</h2>
           <p className="text-steel leading-relaxed mb-4">
             Thank you for contacting Igniting Minds Aerospace.
           </p>
@@ -393,7 +393,7 @@ export default function RequestQuote({ navigate }: Props) {
 
           {step === 1 && (
             <div className="space-y-6">
-              <h2 className="font-display font-bold text-white text-2xl sm:text-3xl uppercase mb-2">Your Contact Information</h2>
+              <h1 className="font-display font-bold text-white text-2xl sm:text-3xl uppercase mb-2">Your Contact Information</h1>
               <p className="text-steel text-sm mb-6">Required fields are marked with an asterisk.</p>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
@@ -439,7 +439,7 @@ export default function RequestQuote({ navigate }: Props) {
 
           {step === 2 && (
             <div className="space-y-6">
-              <h2 className="font-display font-bold text-white text-2xl sm:text-3xl uppercase mb-2">Program Requirements</h2>
+              <h4 className="font-display font-bold text-white text-2xl sm:text-3xl uppercase mb-2">Program Requirements</h4>
               <p className="text-steel text-sm mb-6">Tell us which program this request supports.</p>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>

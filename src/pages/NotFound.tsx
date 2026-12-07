@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { useEffect } from 'react'
 import type { NavigateFn, Page } from '../App'
 import { hrefFor, shouldSpaNavigate } from '../nav'
 
@@ -7,6 +8,43 @@ interface Props {
 }
 
 export default function NotFound({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
+
   const go = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (!shouldSpaNavigate(event)) return
     event.preventDefault()

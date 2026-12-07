@@ -15,7 +15,7 @@ import { AdminField, AdminLink, StatusBadge, display, fieldClass, formatWhen, la
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-10">
-      <h2 className="font-mono text-xs text-cyan uppercase tracking-[0.2em] mb-4">{title}</h2>
+      <h1 className="font-mono text-xs text-cyan uppercase tracking-[0.2em] mb-4">{title}</h1>
       <div className="grid md:grid-cols-2 gap-4">{children}</div>
     </section>
   )
@@ -137,7 +137,7 @@ export default function AdminRfqDetail({ id }: { id: string }) {
       </Group>
 
       <section className="mb-10">
-        <h2 className="font-mono text-xs text-cyan uppercase tracking-[0.2em] mb-4">Attachments</h2>
+        <h4 className="font-mono text-xs text-cyan uppercase tracking-[0.2em] mb-4">Attachments</h4>
         {attachments.length === 0 ? (
           <p className="text-steel text-sm bg-card border border-border-dark px-5 py-8">No files on this RFQ.</p>
         ) : (

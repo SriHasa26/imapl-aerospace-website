@@ -12,15 +12,12 @@ import {
   prototypeRoles,
 } from '../content/careers'
 import {
-  description,
   leadership,
-  mission,
-  officialName,
-  publicWorkAreas,
   shortName,
   values,
   vision,
 } from '../content/company'
+import { companyContact } from '../content/contact'
 import { capabilities } from '../content/capabilities'
 import { isConflicting, isPublishable } from '../content/types'
 
@@ -47,67 +44,76 @@ const publicValues = isConflicting(values)
 const machining = capabilities.find((item) => item.id === 'cnc-machining' && isPublishable(item.verificationStatus))
 const getProgramme = legacyRoles.find((role) => role.id === 'get')
 
-const heroStats = publicCultureStats.filter((stat) => /open roles|departments|glassdoor/i.test(stat.label))
-const identityHeroStats = [
-  { val: shortName.value, label: 'Aerospace Manufacturing' },
-  { val: 'MRO', label: 'Tooling Solutions' },
-  { val: 'CNC', label: 'Precision Components' },
+const employeePropositions = [
+  {
+    title: 'Engineering',
+    desc: 'Design, plan, and solve real manufacturing challenges.',
+  },
+  {
+    title: 'Manufacturing',
+    desc: 'Hands-on work with CNC machining and precision processes.',
+  },
+  {
+    title: 'Quality',
+    desc: 'Build discipline in inspection and aerospace standards.',
+  },
+  {
+    title: 'Career Development',
+    desc: 'Learn, grow, and take on bigger responsibilities.',
+  },
 ]
-const displayedHeroStats = heroStats.length > 0
-  ? heroStats.map((stat) => ({ val: stat.val, label: stat.label }))
-  : identityHeroStats
 
 const whyCards = [
   {
     num: '01',
-    title: 'Precision Engineering',
-    desc: description.value,
+    title: 'Hands-On Aerospace Work',
+    desc: 'Work on real components, tooling, and manufacturing challenges that support aerospace programmes.',
   },
   {
     num: '02',
-    title: 'Advanced Manufacturing',
-    desc: machining?.description ?? 'CNC machining, precision inspection systems, and process-driven manufacturing workflows.',
+    title: 'Learn From Skilled Teams',
+    desc: getProgramme?.description ?? 'Gain practical exposure on the shop floor and learn alongside experienced engineers and technicians.',
   },
   {
     num: '03',
-    title: 'Hands-On Learning',
-    desc: getProgramme?.description ?? 'Learning and development through engineering and manufacturing work.',
+    title: 'Grow Your Career',
+    desc: 'Build your skills through responsibility, mentorship, and opportunities to take on more complex work over time.',
   },
   {
     num: '04',
-    title: 'Collaborative Teams',
-    desc: 'Built on collaboration and transparency.',
+    title: 'Modern Manufacturing Environment',
+    desc: machining?.description ?? 'Work with CNC machining, precision inspection systems, and process-driven manufacturing workflows.',
   },
   {
     num: '05',
-    title: 'Quality-Driven Culture',
-    desc: publicWorkAreas.find((area) => /quality/i.test(area)) ?? 'Quality-Driven Manufacturing',
+    title: 'Quality You Can Be Proud Of',
+    desc: 'Be part of a team where precision, safety, and quality standards matter in every job.',
   },
   {
     num: '06',
-    title: 'Integrated Engineering',
-    desc: publicWorkAreas.find((area) => /integrated/i.test(area)) ?? 'Integrated Engineering & Manufacturing',
+    title: 'Collaborative Culture',
+    desc: 'Work in a supportive environment where teamwork, transparency, and shared problem-solving drive results.',
   },
 ]
 
 const lifeCards = [
   {
-    title: 'Engineering',
-    desc: machining?.description ?? description.value,
-    img: images.machiningImage,
-    alt: 'CNC machining at IMAPL',
+    title: 'Manufacturing',
+    desc: machining?.description ?? 'Hands-on CNC machining, tooling, and precision manufacturing for aerospace programmes.',
+    img: images.workshopImage,
+    alt: 'IMAPL team working in the manufacturing workshop',
   },
   {
-    title: 'Collaboration',
-    desc: 'Engineering discussion and manufacturing teamwork on the shop floor.',
+    title: 'Engineering',
+    desc: 'Engineering discussion, process planning, and problem-solving with experienced teams.',
     img: images.aboutHeroImage,
-    alt: 'IMAPL engineering discussion',
+    alt: 'IMAPL engineers in an engineering discussion',
   },
   {
     title: 'Learning',
-    desc: getProgramme?.description ?? 'Hands-on industry exposure, learning and development, mentorship.',
-    img: images.workshopImage,
-    alt: 'IMAPL manufacturing workshop',
+    desc: getProgramme?.description ?? 'Hands-on training, mentorship, and practical exposure from day one.',
+    img: images.careersCultureImage,
+    alt: 'Hands-on training at IMAPL',
   },
 ]
 
@@ -155,6 +161,17 @@ export default function Careers({ navigate }: Props) {
     }
   }, [])
 
+  useEffect(() => {
+    // The page is lazy-loaded, so App's initial hash scroll can run before this
+    // component mounts. Retry the hash target once the page is on screen.
+    const hash = window.location.hash.replace('#', '')
+    if (!hash) return
+    const id = window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+
   return (
     <div className="careers-page">
       <section
@@ -167,22 +184,37 @@ export default function Careers({ navigate }: Props) {
           className="careers-hero-photo absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-navy/75" aria-hidden="true" />
-        <div className="relative flex-1 flex flex-col justify-center max-w-[1440px] mx-auto w-full min-w-0 px-6 xl:px-12">
+        <div className="relative flex-1 flex flex-col justify-center max-w-[1440px] mx-auto w-full min-w-0 px-6 xl:px-12 py-16">
           <div className="careers-eyebrow flex items-center gap-3 mb-3">
             <div className="careers-eyebrow-rule h-px bg-orange" />
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Careers</span>
           </div>
           <h1 className="careers-heading font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
-            Build the Future<br />with Precision
+            Build Your Career in<br />Aerospace Engineering &amp; Manufacturing
           </h1>
-          <p className="careers-lede text-steel max-w-2xl w-full min-w-0 text-lg leading-relaxed mb-10">
-            {description.value} Current vacancies are not confirmed on this site.
+          <p className="careers-lede text-steel max-w-2xl w-full min-w-0 text-lg leading-relaxed mb-8">
+            Join IMAPL&apos;s engineering and manufacturing teams to work hands-on with CNC machining, inspection, and aerospace tooling. Learn from experienced professionals, build real skills, and grow your career on live aerospace programmes.
           </p>
-          <div className="careers-lede grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl border-t border-border-dark pt-8">
-            {displayedHeroStats.map((s) => (
-              <div key={s.label} className="quality-card quality-card--dark p-5 text-center">
-                <div className="font-display font-black text-white text-3xl mb-1">{s.val}</div>
-                <div className="font-mono text-[11px] text-cyan uppercase tracking-widest">{s.label}</div>
+          <div className="careers-lede flex flex-wrap items-center gap-4 mb-10">
+            <button
+              type="button"
+              onClick={() => document.getElementById('car-openings')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="btn-chamfer group bg-orange hover:bg-orange-light text-white font-medium text-sm tracking-wide px-7 py-3.5 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              View Openings <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
+            <a
+              href={`mailto:${companyContact.email}?subject=${encodeURIComponent('Resume Submission - IMAPL Careers')}`}
+              className="group text-white/90 hover:text-white font-medium text-sm tracking-wide px-2 py-3.5 flex items-center gap-2 transition-colors duration-200"
+            >
+              Submit Your Resume <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          </div>
+          <div className="careers-lede grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl border-t border-border-dark pt-8">
+            {employeePropositions.map((item) => (
+              <div key={item.title} className="quality-card quality-card--dark p-5">
+                <div className="font-display font-bold text-white text-lg uppercase mb-2">{item.title}</div>
+                <div className="text-steel text-sm leading-relaxed">{item.desc}</div>
               </div>
             ))}
           </div>
@@ -202,7 +234,9 @@ export default function Careers({ navigate }: Props) {
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">01 / Why IMAPL</span>
           </div>
           <h2 className="font-display font-bold text-white text-4xl uppercase mb-4">Why Work with {shortName.value}</h2>
-          <p className="text-steel max-w-2xl leading-relaxed mb-10">{mission.value}</p>
+          <p className="text-steel max-w-2xl leading-relaxed mb-10">
+            Build practical skills, work with modern manufacturing technology, and contribute to aerospace programmes alongside people who care about quality.
+          </p>
           <div className="careers-why-cards">
             {whyCards.map((card, index) => (
               <article
@@ -212,7 +246,7 @@ export default function Careers({ navigate }: Props) {
               >
                 <div className="careers-why-num font-mono text-[11px] text-orange tracking-widest">{card.num}</div>
                 <div className="careers-why-mark" aria-hidden="true" />
-                <h3 className="font-display font-bold text-white text-xl uppercase mb-3">{card.title}</h3>
+                <h4 className="font-display font-bold text-white text-xl uppercase mb-3">{card.title}</h4>
                 <p className="text-steel text-sm leading-relaxed">{card.desc}</p>
               </article>
             ))}
@@ -227,7 +261,7 @@ export default function Careers({ navigate }: Props) {
             <div className="careers-eyebrow-rule h-px bg-orange" />
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">02 / Life at {shortName.value}</span>
           </div>
-          <h2 className="font-display font-bold text-navy text-4xl uppercase mb-4">Life at {shortName.value}</h2>
+          <h4 className="font-display font-bold text-navy text-4xl uppercase mb-4">Life at {shortName.value}</h4>
           <p className="text-mid max-w-2xl leading-relaxed mb-10">{vision.value}</p>
           <div className="careers-bento">
             <article className="careers-bento-tile careers-bento-team">
@@ -295,7 +329,7 @@ export default function Careers({ navigate }: Props) {
               <div className="careers-eyebrow-rule h-px bg-orange" />
               <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">03 / People</span>
             </div>
-            <h2 className="font-display font-bold text-white text-4xl uppercase mb-4">People of {shortName.value}</h2>
+            <h3 className="font-display font-bold text-white text-4xl uppercase mb-4">People of {shortName.value}</h3>
             <p className="text-steel text-sm leading-relaxed mb-8 max-w-xl">
               Leadership published in the company profile. Employee testimonials are not published on this site.
             </p>
@@ -324,7 +358,7 @@ export default function Careers({ navigate }: Props) {
                       </div>
                     )}
                     <div className="about-leader-copy">
-                      <h3 className="font-display font-bold text-white text-xl uppercase">{person.name}</h3>
+                      <h4 className="font-display font-bold text-white text-xl uppercase">{person.name}</h4>
                       <div className="font-mono text-xs text-cyan uppercase tracking-wider mt-1 mb-2">{person.title}</div>
                       {person.summary && <div className="about-leader-summary font-mono text-xs text-steel">{person.summary}</div>}
                       <button type="button" className="about-leader-profile-btn" onClick={() => setOpenLeader(person)}>
@@ -347,9 +381,9 @@ export default function Careers({ navigate }: Props) {
                 <div className="careers-eyebrow-rule h-px bg-orange" />
                 <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">04 / Opportunities</span>
               </div>
-              <h2 className="font-display font-bold text-navy text-4xl uppercase mb-6">
+              <h3 className="font-display font-bold text-navy text-4xl uppercase mb-6">
                 {confirmedOpenings.length > 0 ? 'Current Openings' : 'Career Opportunities'}
-              </h2>
+              </h3>
               {confirmedOpenings.length > 0 ? (
                 <div className="careers-role-list">
                   {confirmedOpenings.map((job) => (
@@ -363,9 +397,9 @@ export default function Careers({ navigate }: Props) {
                         {job.dept && (
                           <div className="font-mono text-[11px] text-blue uppercase tracking-widest mb-2">{job.dept}</div>
                         )}
-                        <h3 className="font-display font-bold text-navy text-lg uppercase">{job.role}</h3>
+                        <h4 className="font-display font-bold text-navy text-lg uppercase">{job.role}</h4>
                       </div>
-                      <span className="careers-text-btn">Enquire <AR /></span>
+                      <span className="careers-text-btn">Apply / Enquire <AR /></span>
                     </button>
                   ))}
                 </div>
@@ -375,22 +409,27 @@ export default function Careers({ navigate }: Props) {
                     <span className="careers-status-dot" aria-hidden="true" />
                     <div>
                       <div className="font-mono text-[11px] text-blue uppercase tracking-widest mb-1">Current status</div>
-                      <h3 className="font-display font-bold text-navy text-2xl uppercase">No confirmed openings at this time</h3>
+                      <h4 className="font-display font-bold text-navy text-2xl uppercase">No confirmed openings right now</h4>
                     </div>
                   </div>
                   <p className="text-mid text-sm leading-relaxed max-w-2xl">
-                    No confirmed current vacancies are published. Legacy and prototype role titles are held internally and are not presented as open positions.
+                    We are always interested in people who want to build a career in aerospace manufacturing and engineering. Share your profile and we will reach out when a suitable opportunity comes up.
                   </p>
-                  <p className="text-mid text-sm leading-relaxed max-w-2xl">
-                    We welcome professional enquiries regarding future opportunities at {shortName.value}. The contact form submits an enquiry; it does not send a resume or application to HR.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => navigate('contact')}
-                    className="btn-chamfer group bg-orange hover:bg-orange-light text-white font-medium text-sm tracking-wide px-7 py-3.5 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 w-fit"
-                  >
-                    Contact Our Team <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href={`mailto:${companyContact.email}?subject=${encodeURIComponent('Resume Submission - IMAPL Careers')}`}
+                      className="btn-chamfer group bg-orange hover:bg-orange-light text-white font-medium text-sm tracking-wide px-7 py-3.5 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 w-fit"
+                    >
+                      Submit Your Resume <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => navigate('contact')}
+                      className="group font-mono text-xs text-blue hover:text-navy transition-colors uppercase tracking-widest flex items-center gap-2"
+                    >
+                      Contact Our Team <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -398,11 +437,11 @@ export default function Careers({ navigate }: Props) {
             <div className="careers-openings-figure relative">
               <div className="careers-openings-well">
                 <img
-                  src={images.careersImage}
-                  alt="Igniting Minds Aerospace team"
+                  src={images.capabilityCncOperatorImage}
+                  alt="IMAPL engineer working on a CNC machine"
                   loading="lazy"
                   decoding="async"
-                  className={`${photoClass(images.careersImage, 'decorative')} careers-openings-img`}
+                  className={`${photoClass(images.capabilityCncOperatorImage, 'decorative')} careers-openings-img`}
                 />
               </div>
             </div>
@@ -415,21 +454,27 @@ export default function Careers({ navigate }: Props) {
         <div className="relative max-w-[1440px] mx-auto px-6 xl:px-12 w-full">
           <div className="careers-eyebrow flex items-center gap-3 mb-3">
             <div className="careers-eyebrow-rule h-px bg-orange" />
-            <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">05 / Culture</span>
+            <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">05 / Growth</span>
           </div>
-          <h2 className="font-display font-bold text-white text-4xl uppercase mb-4">Engineering Beyond the Drawing</h2>
+          <h3 className="font-display font-bold text-white text-4xl uppercase mb-4">Build Skills That Matter</h3>
           <p className="text-steel max-w-2xl leading-relaxed mb-10">
-            {officialName.value} work areas listed on the company profile.
+            At {shortName.value}, you learn by doing. From your first day on the shop floor to leading complex work, we support your growth at every stage.
           </p>
           <div className="careers-flow">
-            {publicWorkAreas.map((area, index) => (
+            {[
+              { title: 'Learn by Doing', desc: 'Get hands-on exposure to CNC machines, inspection tools, and real production work.' },
+              { title: 'Mentorship & Support', desc: 'Work alongside experienced engineers and technicians who help you grow.' },
+              { title: 'Career Progression', desc: 'Take on new responsibilities and build a long-term career in aerospace manufacturing.' },
+              { title: 'Real Programme Impact', desc: 'See your work contribute to aerospace components and tooling used by demanding customers.' },
+            ].map((item, index) => (
               <article
-                key={area}
+                key={item.title}
                 className="careers-flow-card"
                 style={{ '--careers-stagger': `${index * 80}ms` } as CSSProperties}
               >
                 <div className="font-mono text-[11px] text-orange tracking-widest mb-3">{String(index + 1).padStart(2, '0')}</div>
-                <h3 className="font-display font-bold text-white text-lg uppercase leading-tight">{area}</h3>
+                <h3 className="font-display font-bold text-white text-lg uppercase leading-tight mb-3">{item.title}</h3>
+                <p className="text-steel text-sm leading-relaxed">{item.desc}</p>
               </article>
             ))}
           </div>
@@ -439,7 +484,7 @@ export default function Careers({ navigate }: Props) {
       {publicBenefits.length > 0 && (
         <section className="careers-benefits min-h-screen flex items-center">
           <div className="max-w-[1440px] mx-auto px-6 xl:px-12 w-full">
-            <h2 className="font-display font-bold text-white text-4xl uppercase mb-12">What We Offer</h2>
+            <h1 className="font-display font-bold text-white text-4xl uppercase mb-12">What We Offer</h1>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {publicBenefits.map((b) => (
                 <div key={b.title} className="careers-why-card">
@@ -456,18 +501,24 @@ export default function Careers({ navigate }: Props) {
 
       <section className="bg-orange min-h-screen flex items-center">
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">Interested in Careers?</h2>
+          <h3 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">Ready to Grow with IMAPL?</h3>
           <p className="text-white/70 max-w-lg mx-auto mb-8">
-            Contact the team about careers. This does not submit an application or store a resume.
+            Explore current opportunities or send us your resume. We would love to hear from engineers and manufacturing professionals who want to build their future in aerospace.
           </p>
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
-              onClick={() => navigate('contact')}
+              onClick={() => document.getElementById('car-openings')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               className="btn-chamfer group bg-white text-orange hover:bg-off font-bold text-sm tracking-wide px-8 py-4 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
             >
-              Enquire via Contact <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              View Openings <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
+            <a
+              href={`mailto:${companyContact.email}?subject=${encodeURIComponent('Resume Submission - IMAPL Careers')}`}
+              className="group border border-white/40 text-white hover:bg-white/10 font-bold text-sm tracking-wide px-8 py-4 flex items-center gap-2 transition-all duration-200"
+            >
+              Submit Resume <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </section>

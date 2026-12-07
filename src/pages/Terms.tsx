@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { useEffect } from 'react'
 import type { NavigateFn, Page } from '../App'
 import { hrefFor, shouldSpaNavigate } from '../nav'
 import LegalReviewBanner from '../components/LegalReviewBanner'
@@ -9,6 +10,43 @@ interface Props {
 }
 
 export default function Terms({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
+
   const go = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (!shouldSpaNavigate(event)) return
     event.preventDefault()
@@ -29,9 +67,9 @@ export default function Terms({ navigate }: Props) {
             <div className="w-6 h-px bg-orange" />
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Legal</span>
           </div>
-          <h1 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
+          <h2 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
             Terms of Use
-          </h1>
+          </h2>
           <p className="text-steel max-w-2xl text-lg leading-relaxed">
             These notes describe how this website is intended to be used. They are a structural draft for owner and legal review, not an approved contract.
           </p>
@@ -46,14 +84,14 @@ export default function Terms({ navigate }: Props) {
             </LegalReviewBanner>
 
             <section>
-              <h2 className="font-display font-bold text-white text-3xl uppercase mb-4">Website use</h2>
+              <h1 className="font-display font-bold text-white text-3xl uppercase mb-4">Website use</h1>
               <p>
                 This site is provided as a public prototype for browsing company-related content and preparing enquiries. You may use the pages and forms for that purpose. Do not attempt to disrupt the service or submit information you are not authorized to share.
               </p>
             </section>
 
             <section>
-              <h2 className="font-display font-bold text-white text-3xl uppercase mb-4">Intellectual property</h2>
+              <h4 className="font-display font-bold text-white text-3xl uppercase mb-4">Intellectual property</h4>
               <UnconfirmedNote title="Ownership of marks, copy, and images" />
               <p>
                 Branding, layout, and text on this website are presented as project materials. Ownership, licence terms, and permitted reuse have not been confirmed here. Photographs currently used on the site are local project assets and are not represented as independently licensed stock photography.

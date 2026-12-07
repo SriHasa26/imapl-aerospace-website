@@ -1,10 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import type { Page } from '../App'
+import type { NavigateFn, Page } from '../App'
+import CaseStudyModal from '../components/CaseStudyModal'
 import HeroBackdrop from '../components/HeroBackdrop'
 import LocationsMap from '../components/LocationsMap'
 import SitePhoto from '../components/SitePhoto'
 import SplashCursor from '../components/SplashCursor'
 import { images } from '../content/assets'
+import { caseStudies, type CaseStudy } from '../content/caseStudies'
+import { email } from '../content/contact'
+import { locations } from '../content/locations'
 import { catalogFillClass, imageFrame, isTechnicalPhoto, photoClass, productWellClass } from '../content/imagePresentation'
 import {
   capabilities as capabilityRecords,
@@ -15,12 +19,11 @@ import {
   description,
   foundingYear,
   headquarters,
-  mission,
   officialName,
   publicWorkAreas,
   shortName,
   staffCount,
-  yearsOfExperience,
+  workAreaDescriptions,
 } from '../content/company'
 import { facilityArea } from '../content/facilities'
 import { industries as industryRecords } from '../content/industries'
@@ -39,7 +42,7 @@ import {
 import { isConflicting, isPublishable, type MaybeConflicting } from '../content/types'
 
 interface Props {
-  navigate: (page: Page) => void
+  navigate: NavigateFn
 }
 
 function useReveal() {
@@ -196,7 +199,6 @@ const capabilityIcons: Record<string, ReactNode> = {
 const publicFoundingYear = publishedValue(foundingYear)
 const publicHeadquarters = publishedValue(headquarters)
 const publicStaffCount = publishedValue(staffCount)
-const publicYears = publishedValue(yearsOfExperience)
 const publicFacilityArea = publishedValue(facilityArea)
 
 const identityBand = [
@@ -374,21 +376,92 @@ const qualityOverlay = publicMetrics.length > 0
     { val: 'Mark', label: publicPartMarking[2] ?? publicPartMarking[0] ?? 'Part marking' },
   ]
 
-const facilityStats = publicFacilityArea
-  ? [{ val: publicFacilityArea, label: 'Facility Area' }, ...identityBand.slice(1).map((item) => ({ val: item.val, label: item.label }))]
-  : identityBand.map((item) => ({ val: item.val, label: item.label }))
+const facilityDivisions = [
+  {
+    code: 'IMA',
+    title: 'Aerospace Manufacturing',
+    desc: 'Engineering-led production of precision components, tooling and assemblies.',
+  },
+  {
+    code: 'CNC',
+    title: 'Precision Machining',
+    desc: '3, 4 and 5-axis CNC machining, CAD/CAM and CMM inspection.',
+  },
+  {
+    code: 'MRO',
+    title: 'Maintenance Tooling',
+    desc: 'Tooling, fixtures and support equipment for repair and overhaul.',
+  },
+  {
+    code: 'GSE',
+    title: 'Ground Support Equipment',
+    desc: 'On-wing support, jacks, tow bars, nacelle tooling and access platforms.',
+  },
+]
 
-const reachChips = publicYears
-  ? [{ val: publicYears, label: 'Years of Operation' }, ...publicWorkAreas.slice(0, 2).map((area) => ({ val: area.split(' ')[0] ?? area, label: area }))]
-  : publicWorkAreas.slice(0, 3).map((area) => {
-    const [first, ...rest] = area.split(' ')
-    return { val: first ?? area, label: rest.join(' ') || area }
-  })
+const workAreaLinks: Array<{ title: string; desc: string; hash: string }> = [
+  {
+    title: 'Aero Engine Tooling',
+    desc: workAreaDescriptions['Aero Engine Tooling'] ?? '',
+    hash: '#engine',
+  },
+  {
+    title: 'Precision Aerospace Components',
+    desc: workAreaDescriptions['Precision Aerospace Components'] ?? '',
+    hash: '#airframe',
+  },
+  {
+    title: 'MRO Tooling Solutions',
+    desc: workAreaDescriptions['MRO Tooling Solutions'] ?? '',
+    hash: '#gse',
+  },
+]
 
-const resourceNotices = publicWorkAreas.slice(0, 3).map((area) => ({
-  tag: 'Notice',
-  title: area,
-  excerpt: 'Published resources, case studies, and downloads are being updated. Enquire via Contact or Request a Quote.',
+const careerPropositions = [
+  {
+    title: 'Engineering',
+    desc: 'Design, plan and solve real manufacturing challenges.',
+  },
+  {
+    title: 'Manufacturing',
+    desc: 'Hands-on CNC machining, tooling and production work.',
+  },
+  {
+    title: 'Quality',
+    desc: 'Inspection, CMM verification and aerospace standards.',
+  },
+  {
+    title: 'Career Development',
+    desc: 'Learning, mentorship and clear progression.',
+  },
+]
+
+const careerPhotos = [
+  {
+    src: images.capabilityCncOperatorImage,
+    alt: 'IMAPL engineer operating a CNC machine',
+  },
+  {
+    src: images.qualityDimensionalInspection,
+    alt: 'IMAPL inspection engineer measuring an aerospace component',
+  },
+  {
+    src: images.aboutHeroImage,
+    alt: 'IMAPL engineers reviewing manufacturing plans',
+  },
+  {
+    src: images.careersGroupImage,
+    alt: 'Igniting Minds Aerospace team',
+  },
+]
+
+const publicCaseStudies = caseStudies.filter((study) => isPublishable(study.verificationStatus))
+
+const resourceNotices = workAreaLinks.map((area) => ({
+  tag: 'Work Area',
+  title: area.title,
+  excerpt: area.desc,
+  hash: area.hash,
 }))
 
 const companySummary = `${officialName.value} (${shortName.value}) is an ${description.value.charAt(0).toLowerCase()}${description.value.slice(1)}`
@@ -561,6 +634,8 @@ export default function Home({ navigate }: Props) {
   const revealQuality = useReveal()
   const revealCase = useReveal()
   const revealNews = useReveal()
+  const [openStudy, setOpenStudy] = useState<CaseStudy | null>(null)
+  const [activeLocationId, setActiveLocationId] = useState(locations[0]?.id ?? '')
 
   return (
     <div>
@@ -1017,7 +1092,7 @@ export default function Home({ navigate }: Props) {
       </section>
 
       {/* ── FACILITY ── */}
-      <section className="home-section relative py-24 overflow-hidden">
+      <section className="home-section relative py-20 overflow-hidden">
         <img
           src={images.facilityImage}
           alt="Igniting Minds Aerospace manufacturing facility"
@@ -1027,19 +1102,20 @@ export default function Home({ navigate }: Props) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/55 to-navy/20" />
         <div className="relative max-w-[1440px] mx-auto px-6 xl:px-12">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <SectionLabel text="Our Facility" />
             <h2 className="font-display font-bold text-white text-4xl lg:text-6xl uppercase leading-tight mb-5">
               Aerospace<br />Manufacturing
             </h2>
             <p className="text-steel text-base leading-relaxed mb-8">
-              {description.value} Facility photography is shown as visual context. Disputed location, area, and machine-count figures are not published here.
+              {description.value} Manufacturing infrastructure covers 3, 4 and 5-axis CNC machining, fabrication, assembly, load testing and CMM inspection under process-controlled workflows.
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
-              {facilityStats.map(s => (
-                <div key={s.label}>
-                  <div className="font-display font-black text-white text-4xl">{s.val}</div>
-                  <div className="font-mono text-[11px] text-orange mt-1 uppercase tracking-widest">{s.label}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+              {facilityDivisions.map((division) => (
+                <div key={division.code}>
+                  <div className="font-display font-black text-white text-2xl uppercase">{division.code}</div>
+                  <div className="font-mono text-[11px] text-orange mt-1 uppercase tracking-widest">{division.title}</div>
+                  <p className="text-steel text-xs leading-relaxed mt-2">{division.desc}</p>
                 </div>
               ))}
             </div>
@@ -1054,32 +1130,72 @@ export default function Home({ navigate }: Props) {
         </div>
       </section>
 
-      {/* ── MANUFACTURING IDENTITY ── */}
+      {/* ── WORK AREAS & LOCATIONS ── */}
       <section className="home-section work-morph-section overflow-hidden py-24">
         <div className="news-morph-orb news-morph-orb-a" />
         <div className="pointer-events-none absolute inset-0 opacity-25 blueprint-grid" />
         <div className="relative max-w-[1440px] mx-auto w-full px-6 xl:px-12">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionLabel text="Work Areas" />
-              <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-5">
-                Engineering &amp;<br />Manufacturing
-              </h2>
-              <p className="text-mid leading-relaxed mb-8">
-                {description.value}
-              </p>
-              <div className="grid grid-cols-3 gap-3">
-                {reachChips.map(s => (
-                  <div key={s.label} className="work-neu-chip px-4 py-4">
-                    <div className="font-display font-bold text-navy text-3xl lg:text-4xl">{s.val}</div>
-                    <div className="font-mono text-[11px] text-orange mt-1 uppercase tracking-widest">{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="max-w-2xl mb-10">
+            <SectionLabel text="Work Areas & Locations" />
+            <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-5">
+              Engineering &amp;<br />Manufacturing
+            </h2>
+            <p className="text-mid leading-relaxed">
+              {description.value}
+            </p>
+          </div>
 
-            <div className="relative work-glass-map skeuo-orange overflow-hidden aspect-[16/10] min-h-[22rem]">
-              <LocationsMap />
+          <div className="grid sm:grid-cols-3 gap-3 mb-6">
+            {workAreaLinks.map((area) => (
+              <button
+                key={area.title}
+                type="button"
+                onClick={() => navigate('products', area.hash)}
+                className="group flex flex-col justify-between gap-5 border border-navy/10 bg-white/70 hover:bg-white hover:border-orange/60 px-5 py-5 text-left transition-colors duration-200"
+              >
+                <div className="min-w-0">
+                  <div className="font-display font-bold text-navy text-xl uppercase leading-tight">{area.title}</div>
+                  <p className="text-mid text-sm leading-relaxed mt-2">{area.desc}</p>
+                </div>
+                <span className="flex items-center gap-2 text-orange">
+                  <span className="font-mono text-[10px] uppercase tracking-widest">View Products</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="min-w-0">
+            <div className="relative work-glass-map skeuo-orange overflow-hidden aspect-[16/9] lg:aspect-[21/8] min-h-[20rem]">
+              <LocationsMap activeId={activeLocationId} />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+              {locations.map((location) => {
+                const isActive = location.id === activeLocationId
+                return (
+                  <button
+                    key={location.id}
+                    type="button"
+                    onClick={() => setActiveLocationId(location.id)}
+                    aria-pressed={isActive}
+                    className={`border px-4 py-3 text-left transition-colors duration-200 ${
+                      isActive
+                        ? 'border-orange bg-white'
+                        : 'border-navy/10 bg-white/60 hover:border-navy/30 hover:bg-white'
+                    }`}
+                  >
+                    <div className="font-mono text-[10px] text-orange uppercase tracking-widest">
+                      {location.area}, {location.city}
+                    </div>
+                    <div className="font-display font-bold text-navy text-sm uppercase leading-tight mt-1">
+                      {location.headline}
+                    </div>
+                    <div className="font-mono text-[10px] text-mid mt-1.5 leading-relaxed">
+                      {location.capabilities.join(' · ')}
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -1098,8 +1214,8 @@ export default function Home({ navigate }: Props) {
               <div className="case-kicker">
                 <SectionLabel text="Case Studies" />
               </div>
-              <h2 className="case-heading font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight sm:whitespace-nowrap">
-                Resources Being Updated
+              <h2 className="case-heading font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight">
+                Engineering Insights &amp; Case Studies
               </h2>
             </div>
             <button
@@ -1110,36 +1226,38 @@ export default function Home({ navigate }: Props) {
             </button>
           </div>
           <div className="case-grid grid lg:grid-cols-2 gap-6">
-            {featuredProducts.slice(0, 2).map((product, i) => (
+            {publicCaseStudies.map((study, i) => (
               <button
-                key={product.id}
-                onClick={() => navigate('resources')}
+                key={study.id}
+                onClick={() => setOpenStudy(study)}
                 className="case-card text-left group"
                 style={{ animationDelay: `${120 + i * 100}ms` }}
               >
                 <div className="case-card-media bg-navy relative im-media-product">
-                  <SitePhoto
-                    src={i === 0 ? images.cncGantryBay : images.cncMachineImage}
-                    alt={product.name}
-                    frame="banner"
-                    className="case-card-image im-media-product-img"
+                  <img
+                    src={images[study.image]}
+                    alt={study.alt}
+                    className={`${photoClass(images[study.image], 'decorative')} case-card-image`}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="case-card-shade" />
                   <div className="absolute top-4 left-4 font-mono text-[11px] text-orange uppercase tracking-widest px-2 py-1 bg-navy/60 backdrop-blur-md border border-white/10">
-                    {product.category}
+                    {study.category}
                   </div>
                 </div>
                 <div className="case-card-body p-6">
-                  <div className="font-mono text-[11px] text-orange uppercase tracking-widest mb-2">Documentation</div>
+                  <div className="font-mono text-[11px] text-orange uppercase tracking-widest mb-2">Case Study · {study.componentType}</div>
                   <h3 className="font-display font-bold text-white text-2xl uppercase leading-tight mb-3 group-hover:text-orange transition-colors">
-                    {product.name}
+                    {study.title}
                   </h3>
                   <p className="text-steel text-sm leading-relaxed mb-5">
-                    Case studies are being prepared for owner review. This card summarises a published product family, not a named programme or customer result.
+                    {study.summary}
                   </p>
-                  <div className="flex items-center justify-end border-t border-white/10 pt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                    <span className="font-mono text-[10px] text-cyan uppercase tracking-wider">Challenge · Solution · Process · Outcome</span>
                     <div className="flex items-center gap-2 text-orange">
-                      <span className="font-mono text-xs uppercase tracking-wider">View Resources</span>
+                      <span className="font-mono text-xs uppercase tracking-wider">View Case Study</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
@@ -1158,23 +1276,23 @@ export default function Home({ navigate }: Props) {
         <div className="relative max-w-[1440px] mx-auto px-6 xl:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
             <div>
-              <SectionLabel text="Latest News" />
+              <SectionLabel text="Work Areas in Focus" />
               <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight">
-                News &amp; <br />Announcements
+                Engineering &amp; <br />Manufacturing Expertise
               </h2>
             </div>
             <button
-              onClick={() => navigate('resources')}
+              onClick={() => navigate('products')}
               className="news-neu-chip text-orange font-mono text-sm uppercase tracking-widest hover:text-white transition-colors shrink-0 px-4 py-2.5 flex items-center gap-2"
             >
-              All Resources <ArrowRight className="w-4 h-4" />
+              All Products <ArrowRight className="w-4 h-4" />
             </button>
           </div>
           <div className="grid lg:grid-cols-3 gap-5">
             {resourceNotices.map((article, i) => (
               <button
                 key={article.title}
-                onClick={() => navigate('resources')}
+                onClick={() => navigate('products', article.hash)}
                 className={`news-glass-card skeuo-orange text-left p-7 group reveal ${revealNews.visible ? 'visible' : ''}`}
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
@@ -1189,7 +1307,7 @@ export default function Home({ navigate }: Props) {
                 </h3>
                 <p className="text-steel text-sm leading-relaxed mb-6">{article.excerpt}</p>
                 <div className="flex items-center gap-2 text-orange/70 group-hover:text-orange transition-colors">
-                  <span className="font-mono text-xs uppercase tracking-wider">View Resources</span>
+                  <span className="font-mono text-xs uppercase tracking-wider">Explore Capability</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -1203,40 +1321,56 @@ export default function Home({ navigate }: Props) {
         <div className="careers-morph-orb left-[-3rem] top-[-3rem]" />
         <div className="careers-morph-orb right-[-2rem] bottom-[-4rem]" style={{ animationDelay: '1.4s' }} />
         <div className="relative max-w-[1440px] mx-auto px-6 xl:px-12">
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="font-mono text-[11px] text-orange uppercase tracking-[0.22em] mb-3">Join Our Team</div>
               <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-5">
-                Build the Future<br />of Aerospace
+                Build Your Career in<br />Aerospace Manufacturing
               </h2>
               <p className="text-mid leading-relaxed mb-8 max-w-lg">
-                {mission.value}
+                Work hands-on with CNC machining, tooling, inspection and assembly on live aerospace programmes. Learn from experienced engineers, take on real responsibility, and grow with mentorship and clear career progression.
               </p>
-              <div className="grid grid-cols-3 gap-3 mb-8 max-w-md">
-                {identityBand.slice(0, 3).map(s => (
-                  <div key={s.label} className="careers-neu-stat px-4 py-3">
-                    <div className="font-display font-bold text-navy text-2xl lg:text-3xl">{s.val}</div>
-                    <div className="font-mono text-[10px] text-orange uppercase tracking-widest mt-1">{s.label}</div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                {careerPropositions.map((proposition) => (
+                  <div key={proposition.title} className="careers-neu-stat px-4 py-3">
+                    <div className="font-display font-bold text-navy text-sm uppercase leading-tight">{proposition.title}</div>
+                    <div className="text-mid text-[11px] leading-snug mt-1">{proposition.desc}</div>
                   </div>
                 ))}
               </div>
-              <button
-                onClick={() => navigate('careers')}
-                className="btn-chamfer group bg-orange hover:bg-orange-light text-white font-medium text-sm tracking-wide px-8 py-3.5 flex items-center gap-3 transition-all duration-200 hover:-translate-y-0.5 w-fit"
-              >
-                Explore Careers
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  onClick={() => navigate('careers', '#car-openings')}
+                  className="btn-chamfer group bg-orange hover:bg-orange-light text-white font-medium text-sm tracking-wide px-8 py-3.5 flex items-center gap-3 transition-all duration-200 hover:-translate-y-0.5 w-fit"
+                >
+                  Explore Careers
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
+                <a
+                  href={`mailto:${email.value}?subject=${encodeURIComponent('Resume Submission - IMAPL Careers')}`}
+                  className="group font-mono text-xs text-navy hover:text-orange transition-colors uppercase tracking-widest flex items-center gap-2 px-2 py-3"
+                >
+                  Submit Resume
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
+              </div>
             </div>
 
-            <div className="careers-photo-frame">
-              <SitePhoto
-                src={images.careersWebp}
-                alt="Team member at Igniting Minds Aerospace"
-                role="decorative"
-                frame="portrait"
-                className="absolute inset-0"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              {careerPhotos.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="group relative overflow-hidden aspect-[4/3] bg-navy border border-navy/10 shadow-[0_14px_30px_rgba(13,32,56,0.14)]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={`${photoClass(photo.src, 'photo', 'landscape')} transition-transform duration-500 group-hover:scale-[1.04]`}
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1298,6 +1432,8 @@ export default function Home({ navigate }: Props) {
           </div>
         </div>
       </section>
+
+      <CaseStudyModal study={openStudy} onClose={() => setOpenStudy(null)} />
     </div>
   )
 }

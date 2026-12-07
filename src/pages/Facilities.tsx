@@ -98,7 +98,7 @@ const photoTour = publicBays.length > 0
   ? publicBays.map((bay) => ({
       num: bay.num,
       name: bay.name,
-      meta: `${bay.area} · ${bay.machines}`,
+      meta: `${bay.area} ┬╖ ${bay.machines}`,
       detail: bay.detail,
       img: images[bay.image],
     }))
@@ -117,7 +117,7 @@ export default function Facilities({ navigate }: Props) {
 
   useEffect(() => {
     // Hero is always the first thing on the page, so reveal it on mount rather than
-    // waiting for a scroll-triggered IntersectionObserver — gating it on scroll
+    // waiting for a scroll-triggered IntersectionObserver ΓÇö gating it on scroll
     // position raced against the navigation scroll-to-top reset and could leave it
     // permanently hidden.
     const revealId = window.requestAnimationFrame(() => setHeroVisible(true))

@@ -46,6 +46,17 @@ const industrySections = (publicPrototypeCards.length > 0 ? publicPrototypeCards
 
 export default function Industries({ navigate }: Props) {
   const [heroVisible, setHeroVisible] = useState(false)
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
   const [activeAnchor, setActiveAnchor] = useState(industrySections[0]?.anchorId ?? '')
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
 
@@ -229,7 +240,7 @@ export default function Industries({ navigate }: Props) {
       {/* CTA */}
       <section className="bg-orange min-h-screen flex items-center">
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4 max-w-5xl mx-auto">YOUR REQUIREMENTS. OUR ENGINEERING EXPERTISE.</h2>
+          <h4 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4 max-w-5xl mx-auto">YOUR REQUIREMENTS. OUR ENGINEERING EXPERTISE.</h4>
           <p className="text-white/70 max-w-lg mx-auto mb-8">From precision aerospace components and engine tooling to MRO solutions and ground support equipment, IMA delivers manufacturing solutions tailored to your programme requirements.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button onClick={() => navigate('quote')} className="btn-chamfer group bg-white text-orange hover:bg-off font-bold text-sm tracking-wide px-8 py-4 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5">

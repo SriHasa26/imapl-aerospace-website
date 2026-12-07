@@ -50,7 +50,7 @@ export const headquarters: SourcedValue<string> = {
 
 export const description: SourcedValue<string> = {
   value:
-    "Integrated aerospace engineering and manufacturing company specialising in complex tooling, precision components, and sub-assemblies.",
+    "Advanced aerospace engineering and manufacturing specialist. Precision machining, aero-engine tooling, MRO tooling and complex assemblies for global aerospace and defence customers.",
   sourceType: "OWNER_DOCUMENT",
   sourceRef: COMPANY_PROFILE_2026,
   verificationStatus: "SOURCE_SUPPORTED",

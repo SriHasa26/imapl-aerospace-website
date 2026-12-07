@@ -46,6 +46,155 @@ const catalogueCategories = new Set(
 )
 
 export default function Products({ navigate, hash = "" }: Props) {
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
+
+  useEffect(() => {
+    const products = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Precision Components",
+        "description": "Precision-machined aerospace components manufactured to customer drawings and specifications.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Structural Components",
+        "description": "Machined aluminium structural parts and complex aircraft components.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Airframe Tooling",
+        "description": "Assembly jigs, fixtures, and tooling for aircraft manufacturing and maintenance.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Aero-Engine Components",
+        "description": "Precision-machined components for aero-engine applications.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Engine Tooling",
+        "description": "Specialised tooling for engine assembly, maintenance, and overhaul.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Movement Trolleys",
+        "description": "Trolleys designed for safe engine and component handling.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Multi-Axis Components",
+        "description": "Complex components manufactured using multi-axis CNC machining.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Jigs & Fixtures",
+        "description": "Precision positioning and assembly solutions.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Ground Support Equipment",
+        "description": "Equipment designed to support aircraft servicing and maintenance.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Handling Equipment",
+        "description": "Specialised equipment for moving and positioning components.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": " Igniting Minds "
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "MRO Tooling",
+        "description": "Tooling solutions for maintenance, repair, and overhaul operations.",
+        "image": "https://theignitingminds.com/products",
+        "brand": {
+          "@type": "Brand",
+          "name": "Igniting Minds"
+        }
+      }
+    ]
+
+    const existingScripts = document.querySelectorAll('script[type="application/ld+json"]')
+    if (existingScripts.length > 0) {
+      existingScripts.forEach(script => script.remove())
+    }
+    products.forEach(product => {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(product)
+      document.head.appendChild(script)
+    })
+  }, [])
+
   const [activeCat, setActiveCat] = useState<"All" | ProductFilterCategory>(
     "All",
   )
@@ -118,9 +267,9 @@ export default function Products({ navigate, hash = "" }: Props) {
         <div className="products-hero-grid" aria-hidden="true" />
         <div className="relative flex-1 flex flex-col justify-center max-w-[1440px] mx-auto w-full px-6 xl:px-12">
           <SL text="Product Lines" />
-          <h1 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6 sm:whitespace-nowrap">
+          <h2 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6 sm:whitespace-nowrap">
             Built for Critical Applications
-          </h1>
+          </h2>
           <p className="text-steel max-w-2xl text-lg leading-relaxed">
             Precision aerospace components, aero-engine tooling, MRO tooling,
             ground support equipment, and engineered jigs and fixtures for
@@ -203,9 +352,9 @@ export default function Products({ navigate, hash = "" }: Props) {
                     <div className="font-mono text-[11px] text-steel uppercase tracking-widest mb-1.5">
                       {product.eyebrow}
                     </div>
-                    <h3 className="font-display font-bold text-white text-lg uppercase leading-tight mb-2 products-card-title">
+                    <h4 className="font-display font-bold text-white text-lg uppercase leading-tight mb-2 products-card-title">
                       {product.name}
-                    </h3>
+                    </h4>
                     <p className="text-steel text-sm leading-relaxed products-card-copy">
                       {product.description}
                     </p>
@@ -226,9 +375,9 @@ export default function Products({ navigate, hash = "" }: Props) {
       {/* Custom manufacturing */}
       <section className="bg-orange min-h-screen flex items-center py-20 sm:py-24">
         <div className="w-full max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-[clamp(1.75rem,2.8vw,2.5rem)] uppercase leading-[1.05] tracking-tight mb-5 sm:mb-6 text-balance">
+          <h1 className="font-display font-bold text-white text-[clamp(1.75rem,2.8vw,2.5rem)] uppercase leading-[1.05] tracking-tight mb-5 sm:mb-6 text-balance">
             CUSTOM MANUFACTURING. BUILT AROUND YOUR REQUIREMENTS.
-          </h2>
+          </h1>
           <p className="text-white/80 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mb-8 sm:mb-10">
             From customer drawings and specifications to manufacturing planning
             and delivery, IMA develops tailored solutions for complex aerospace

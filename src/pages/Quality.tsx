@@ -99,6 +99,18 @@ const processSteps = [
 ]
 
 export default function Quality({ navigate }: Props) {
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
+
   const [heroVisible, setHeroVisible] = useState(false)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
 
@@ -168,11 +180,11 @@ export default function Quality({ navigate }: Props) {
         <div className="absolute inset-0 bg-navy/70" aria-hidden="true" />
         <div className="relative flex-1 flex flex-col justify-center max-w-[1440px] mx-auto w-full px-6 xl:px-12">
           <SL text="QUALITY ASSURANCE" />
-          <h1 className="quality-heading font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
+          <h2 className="quality-heading font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
             <span className="block">PRECISION.</span>
             <span className="block">QUALITY.</span>
             <span className="block">TRACEABILITY.</span>
-          </h1>
+          </h2>
           <p className="quality-lede text-steel max-w-2xl text-lg leading-relaxed mb-8">
             Quality controls built around aerospace requirements, from in-process inspection to final verification and dispatch.
           </p>
@@ -199,14 +211,14 @@ export default function Quality({ navigate }: Props) {
       >
         <div className={`quality-reveal max-w-[1440px] mx-auto px-6 xl:px-12 w-full ${revealed['quality-metrics'] ? 'is-visible' : ''}`}>
           <SL text="QUALITY ASSURANCE" />
-          <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
+          <h1 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
             INSPECTION &amp; TESTING CAPABILITIES
-          </h2>
+          </h1>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
             {capabilityCards.map((card) => (
               <div key={card.number} className="quality-card quality-card--light p-6 sm:p-7 lg:p-8 flex flex-col h-full">
                 <div className="font-mono text-xs text-blue font-semibold mb-3 tracking-wider">{card.number}</div>
-                <h3 className="font-display font-bold text-navy text-xl lg:text-2xl uppercase mb-2 min-h-[3rem] flex items-start leading-snug">{card.title}</h3>
+                <h4 className="font-display font-bold text-navy text-xl lg:text-2xl uppercase mb-2 min-h-[3rem] flex items-start leading-snug">{card.title}</h4>
                 <p className="text-mid text-sm lg:text-base leading-relaxed mt-auto">{card.desc}</p>
               </div>
             ))}
@@ -221,9 +233,9 @@ export default function Quality({ navigate }: Props) {
       >
         <div className={`quality-reveal max-w-[1440px] mx-auto px-6 xl:px-12 w-full ${revealed['quality-certs'] ? 'is-visible' : ''}`}>
           <SL text="CERTIFICATIONS & ACCREDITATIONS" />
-          <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight mb-14">
+          <h3 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight mb-14">
             COMMITTED TO QUALITY STANDARDS
-          </h2>
+          </h3>
           <div className="grid lg:grid-cols-2 gap-5">
             {certificationCards.map((cert) => (
               <div key={cert.title} className="quality-card quality-card--dark p-8 sm:p-10">
@@ -245,9 +257,9 @@ export default function Quality({ navigate }: Props) {
       >
         <div className={`quality-reveal max-w-[1440px] mx-auto px-6 xl:px-12 w-full ${revealed['quality-process'] ? 'is-visible' : ''}`}>
           <SL text="QUALITY PROCESS" />
-          <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
+          <h1 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
             BUILT IN, NOT<br />INSPECTED IN
-          </h2>
+          </h1>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {processSteps.map((p) => (
               <article
@@ -286,7 +298,7 @@ export default function Quality({ navigate }: Props) {
       {/* CTA */}
       <section className="bg-orange min-h-screen flex items-center py-20 sm:py-24 lg:py-32">
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">QUALITY DOCUMENTATION</h2>
+          <h3 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">QUALITY DOCUMENTATION</h3>
           <p className="text-white/70 max-w-lg mx-auto mb-8">Access IMA’s quality certifications and supporting documentation to support your supplier qualification and compliance requirements.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button onClick={() => navigate('quote')} className="btn-chamfer group bg-white text-orange hover:bg-off font-bold text-sm tracking-wide px-8 py-4 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5">

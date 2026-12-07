@@ -150,7 +150,43 @@ function useInView() {
 }
 
 export default function About({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
   const profileReveal = useInView()
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
   const [openLeader, setOpenLeader] = useState<LeadershipPerson | null>(null)
   return (
     <div>
@@ -199,7 +235,7 @@ export default function About({ navigate }: Props) {
               >
                 <span className="about-profile-index">0{index + 1}</span>
                 <div className="about-profile-rule" />
-                <h2 className="about-profile-title">{item.title}</h2>
+                <h1 className="about-profile-title">{item.title}</h1>
                 {item.text && <p className="about-profile-copy">{item.text}</p>}
                 {item.items && (
                   <ul className="about-profile-list">
@@ -217,13 +253,13 @@ export default function About({ navigate }: Props) {
             <article className="about-profile-card about-profile-card--values">
               <span className="about-profile-index">03</span>
               <div className="about-profile-rule" />
-              <h2 className="about-profile-title">Values</h2>
+              <h3 className="about-profile-title">Values</h3>
               <p className="about-profile-copy">{valuesIntro}</p>
               <div className="about-values-grid">
                 {valueCards.map((value) => (
                   <div key={value.letter} className="about-values-card">
                     <span className="about-values-letter">{value.letter}</span>
-                    <h3 className="about-values-title">{value.title}</h3>
+                    <h4 className="about-values-title">{value.title}</h4>
                     <p className="about-values-copy">{value.copy}</p>
                   </div>
                 ))}
@@ -239,9 +275,9 @@ export default function About({ navigate }: Props) {
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
               <SectionLabel text="Our Story" />
-              <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight mb-6">
+              <h3 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight mb-6">
                 Engineering Excellence.<br />Built on Trust.
-              </h2>
+              </h3>
               <div className="space-y-4 text-steel leading-relaxed">
                 <p>
                   Founded in 2017 and headquartered in Bengaluru, Igniting Minds Aerospace (IMA) is an aerospace
@@ -280,9 +316,9 @@ export default function About({ navigate }: Props) {
         <section className="bg-off py-24">
           <div className="max-w-[1440px] mx-auto px-6 xl:px-12">
             <SectionLabel text="Milestones" />
-            <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
+            <h3 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-14">
               Our Journey
-            </h2>
+            </h3>
             <div className="relative">
               <div className="absolute left-[5.5rem] top-0 bottom-0 w-px bg-border-light hidden sm:block" />
               <div className="space-y-8">
@@ -295,7 +331,7 @@ export default function About({ navigate }: Props) {
                       <div className="w-2.5 h-2.5 bg-cyan border-2 border-off" />
                     </div>
                     <div className="sm:pt-0 pt-2 border-l border-border-light pl-6 sm:border-0 sm:pl-0">
-                      <h3 className="font-display font-bold text-navy text-xl uppercase mb-1">{m.event}</h3>
+                      <h4 className="font-display font-bold text-navy text-xl uppercase mb-1">{m.event}</h4>
                       <p className="text-mid text-sm leading-relaxed">{m.detail}</p>
                     </div>
                   </div>
@@ -310,9 +346,9 @@ export default function About({ navigate }: Props) {
       <section className="about-work-section py-16 lg:py-20">
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12">
           <SectionLabel text="Our Work" />
-          <h2 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-8 lg:mb-10 sm:whitespace-nowrap">
+          <h1 className="font-display font-bold text-navy text-4xl lg:text-5xl uppercase leading-tight mb-8 lg:mb-10 sm:whitespace-nowrap">
             Engineering & Manufacturing
-          </h2>
+          </h1>
           <div className="about-work-grid">
             {workCards.map((card) => {
               const src = images[card.image]
@@ -334,7 +370,7 @@ export default function About({ navigate }: Props) {
                     </div>
                   )}
                   <div className="p-5 lg:p-6">
-                    <h3 className="font-display font-bold text-navy text-xl uppercase mb-2">{card.title}</h3>
+                    <h4 className="font-display font-bold text-navy text-xl uppercase mb-2">{card.title}</h4>
                     <p className="text-mid text-sm leading-relaxed">{card.description}</p>
                   </div>
                 </div>
@@ -349,9 +385,9 @@ export default function About({ navigate }: Props) {
           <div className="about-leaders-inner max-w-[1440px] mx-auto px-6 xl:px-12">
             <div className="about-leaders-heading">
               <SectionLabel text="Leadership Team" />
-              <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight sm:whitespace-nowrap">
+              <h3 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase leading-tight sm:whitespace-nowrap">
                 Leadership Built on Experience
-              </h2>
+              </h3>
             </div>
             <div className="about-leaders-grid">
               {publicLeadership.map((person) => {
@@ -381,7 +417,7 @@ export default function About({ navigate }: Props) {
                       </div>
                     )}
                     <div className="about-leader-copy">
-                      <h3 className="font-display font-bold text-white text-xl uppercase">{'displayName' in person ? person.displayName : person.name}</h3>
+                      <h4 className="font-display font-bold text-white text-xl uppercase">{'displayName' in person ? person.displayName : person.name}</h4>
                       <div className="font-mono text-xs text-cyan uppercase tracking-wider mt-1 mb-2">{person.title}</div>
                       <div className="about-leader-summary font-mono text-xs text-steel">{person.summary}</div>
                       <button
