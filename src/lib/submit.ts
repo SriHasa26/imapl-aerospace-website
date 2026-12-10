@@ -139,9 +139,16 @@ function parseOk(data: unknown): SubmitOk | SubmitFail {
 }
 
 async function invokeJson(name: "submit-contact" | "submit-rfq" | "complete-rfq-upload", body: object): Promise<SubmitResult> {
-  const { data, error } = await supabase.functions.invoke(name, { body })
-  if (error) return parseInvokeError(error)
-  return parseOk(data)
+  try {
+    const { data, error } = await supabase.functions.invoke(name, { body })
+    if (error) return parseInvokeError(error)
+    return parseOk(data)
+  } catch {
+    return {
+      ok: false,
+      message: "Online submissions are not configured in this environment. Please contact us by email or phone.",
+    }
+  }
 }
 
 export function submitContact(payload: ContactSubmitPayload): Promise<SubmitResult> {

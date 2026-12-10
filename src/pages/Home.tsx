@@ -297,16 +297,61 @@ const homeCapabilities: Array<{
 ]
 
 
-const homeCapabilityHighlights: Array<{ num: string; title: string; detail?: string }> = [
-  { num: '01', title: 'Manufacturing Engineering', detail: 'Process Engineering · CAD/CAM · Inspection Planning' },
-  { num: '02', title: 'Precision Machining' },
-  { num: '03', title: 'Fabrication' },
-  { num: '04', title: 'Assembly' },
-  { num: '05', title: 'Load Testing' },
-  { num: '06', title: 'Surface Treatments' },
-  { num: '07', title: 'Special Processes' },
-  { num: '08', title: 'Part Marking' },
-  { num: '09', title: 'Packing & Preservation' },
+const homeCapabilityHighlights: Array<{ num: string; title: string; detail: string; hash: string }> = [
+  {
+    num: '01',
+    title: 'Manufacturing Engineering',
+    detail: 'CAD/CAM, process planning, tooling design and manufacturing engineering.',
+    hash: 'cap-01',
+  },
+  {
+    num: '02',
+    title: 'Precision Machining',
+    detail: '3, 4 and 5-axis CNC machining, turning and VTL capabilities.',
+    hash: 'cap-02',
+  },
+  {
+    num: '03',
+    title: 'Fabrication',
+    detail: 'Duplex, carbon, tool, aluminium, nickel and stainless steel welding, plus special-purpose tooling fabrication.',
+    hash: 'cap-03',
+  },
+  {
+    num: '04',
+    title: 'Assembly',
+    detail: 'Precision assembly of tooling, fixtures and aerospace subassemblies, validated to drawing and functional requirements.',
+    hash: 'cap-04',
+  },
+  {
+    num: '05',
+    title: 'Load Testing',
+    detail: 'Dead-weight and digital load testing of tooling, fixtures and structural assemblies to customer specification.',
+    hash: 'cap-05',
+  },
+  {
+    num: '06',
+    title: 'Surface Treatments',
+    detail: 'Anodising, plating, painting and conversion coatings to specified corrosion, wear and finish requirements.',
+    hash: 'cap-06',
+  },
+  {
+    num: '07',
+    title: 'Special Processes',
+    detail: 'Heat treatment, plating, anodising and black oxide, applied to applicable specifications with full traceability.',
+    hash: 'cap-07',
+  },
+  {
+    num: '08',
+    title: 'Part Marking',
+    detail: 'Laser marking, chemical etching, dot peening and screen printing for permanent identification.',
+    hash: 'cap-08',
+  },
+  {
+    num: '09',
+    title: 'Packing & Preservation',
+    detail: 'Cleaning, protective packing and corrosion prevention for safe storage, handling and dispatch.',
+    hash: 'cap-09',
+  },
 ]
 
 
@@ -801,7 +846,8 @@ export default function Home({ navigate }: Props) {
                 key={cap.num}
                 className={`caps-card im-card im-card-hover group text-left relative overflow-hidden h-full p-6 reveal ${revealCaps.visible ? 'visible' : ''}`}
                 style={{ transitionDelay: `${i * 80}ms` }}
-                onClick={() => navigate('capabilities')}
+                onClick={() => navigate('capabilities', cap.hash)}
+                aria-label={`View ${cap.title} capability`}
               >
                 <span
                   aria-hidden="true"
@@ -815,9 +861,7 @@ export default function Home({ navigate }: Props) {
                       {cap.title}
                     </h3>
                   </div>
-                  {cap.detail && (
-                    <p className="caps-card-copy text-steel">{cap.detail}</p>
-                  )}
+                  <p className="caps-card-copy text-steel">{cap.detail}</p>
                 </div>
               </button>
             ))}

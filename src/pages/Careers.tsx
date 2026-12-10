@@ -195,7 +195,7 @@ export default function Careers({ navigate }: Props) {
           <p className="careers-lede text-steel max-w-2xl w-full min-w-0 text-lg leading-relaxed mb-8">
             Join IMAPL&apos;s engineering and manufacturing teams to work hands-on with CNC machining, inspection, and aerospace tooling. Learn from experienced professionals, build real skills, and grow your career on live aerospace programmes.
           </p>
-          <div className="careers-lede flex flex-wrap items-center gap-4 mb-10">
+          <div className="careers-hero-actions flex flex-wrap items-center gap-4 mb-10">
             <button
               type="button"
               onClick={() => document.getElementById('car-openings')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -210,7 +210,7 @@ export default function Careers({ navigate }: Props) {
               Submit Your Resume <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
           </div>
-          <div className="careers-lede grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl border-t border-border-dark pt-8">
+          <div className="careers-propositions grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl border-t border-border-dark pt-8">
             {employeePropositions.map((item) => (
               <div key={item.title} className="quality-card quality-card--dark p-5">
                 <div className="font-display font-bold text-white text-lg uppercase mb-2">{item.title}</div>
