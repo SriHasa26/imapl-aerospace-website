@@ -38,7 +38,43 @@ const caps = capabilityPageSections.map((section) => {
 })
 
 export default function Capabilities({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
   const [heroVisible, setHeroVisible] = useState(false)
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
   const [activeAnchor, setActiveAnchor] = useState(caps[0]?.anchorId ?? '')
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
 
@@ -170,9 +206,9 @@ export default function Capabilities({ navigate }: Props) {
                   <div className="w-8 h-px bg-cyan/30" />
                   Capability
                 </div>
-                <h2 className={`font-display font-bold text-4xl lg:text-5xl uppercase leading-tight mb-2 ${i % 2 === 0 ? 'text-white' : 'text-navy'}`}>
+                <h1 className={`font-display font-bold text-4xl lg:text-5xl uppercase leading-tight mb-2 ${i % 2 === 0 ? 'text-white' : 'text-navy'}`}>
                   {cap.title}
-                </h2>
+                </h1>
                 <p className={`font-mono text-[11px] uppercase tracking-widest mb-6 ${i % 2 === 0 ? 'text-cyan' : 'text-blue'}`}>{cap.tagline}</p>
                 <p className={`leading-relaxed mb-8 ${i % 2 === 0 ? 'text-steel' : 'text-mid'}`}>{cap.desc}</p>
 
@@ -220,7 +256,7 @@ export default function Capabilities({ navigate }: Props) {
       {/* CTA */}
       <section className="bg-orange min-h-screen flex items-center">
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-5xl uppercase mb-4">Ready to Manufacture?</h2>
+          <h3 className="font-display font-bold text-white text-5xl uppercase mb-4">Ready to Manufacture?</h3>
           <p className="text-white/70 max-w-lg mx-auto mb-8">Submit your drawings and specifications for a technical and commercial proposal.</p>
           <div className="flex items-center justify-center gap-4">
             <button onClick={() => navigate('quote')} className="btn-chamfer group bg-white text-orange hover:bg-off font-bold text-sm tracking-wide px-8 py-4 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5">

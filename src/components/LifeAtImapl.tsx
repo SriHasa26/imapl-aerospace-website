@@ -141,9 +141,9 @@ export default function LifeAtImapl({ visible = false }: Props) {
           <div className="careers-eyebrow-rule h-px bg-orange" />
           <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Life at IMAPL</span>
         </div>
-        <h2 id={headingId} className="font-display font-bold text-white text-4xl uppercase mb-4">
+        <h3 id={headingId} className="font-display font-bold text-white text-4xl uppercase mb-4">
           People. Moments. Together.
-        </h2>
+        </h3>
         <p className="text-steel max-w-2xl leading-relaxed mb-10">
           Explore the activities, celebrations and experiences that bring the IMAPL team together.
         </p>

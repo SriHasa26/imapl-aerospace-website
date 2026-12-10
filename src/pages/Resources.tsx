@@ -182,7 +182,43 @@ const topics: Topic[] = [
 ]
 
 export default function Resources({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
   const [activeTab, setActiveTab] = useState<Tab>('All')
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
   const [heroVisible, setHeroVisible] = useState(false)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
 
@@ -258,9 +294,9 @@ export default function Resources({ navigate }: Props) {
             <div className="resources-eyebrow-rule h-px bg-orange" />
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Knowledge & Resources</span>
           </div>
-          <h1 className="resources-heading font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6 sm:whitespace-nowrap">
+          <h2 className="resources-heading font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6 sm:whitespace-nowrap">
             Engineering Insights & Resources
-          </h1>
+          </h2>
           <p className="resources-lede text-steel max-w-2xl w-full min-w-0 text-lg leading-relaxed">
             Explore {shortName.value} manufacturing capabilities, technical information, aerospace tooling expertise, company publications, and engineering insights.
           </p>
@@ -321,7 +357,7 @@ export default function Resources({ navigate }: Props) {
               </div>
               <div className="resources-featured-copy">
                 <div className="font-mono text-[11px] text-orange uppercase tracking-[0.16em] mb-4">{featured.category}</div>
-                <h2 className="font-display font-bold text-white text-3xl lg:text-4xl uppercase leading-tight mb-4">{featured.title}</h2>
+                <h1 className="font-display font-bold text-white text-3xl lg:text-4xl uppercase leading-tight mb-4">{featured.title}</h1>
                 <p className="text-steel leading-relaxed mb-8">{featured.excerpt}</p>
                 <span className="resources-cta-label">
                   {featured.cta} <AR className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -343,7 +379,7 @@ export default function Resources({ navigate }: Props) {
               <div className="resources-eyebrow-rule h-px bg-orange" />
               <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Engineering Topics</span>
             </div>
-            <h2 className="font-display font-bold text-white text-4xl uppercase mb-10">Technical Information</h2>
+            <h4 className="font-display font-bold text-white text-4xl uppercase mb-10">Technical Information</h4>
             <div className="resources-topic-grid">
               {visibleTopics.map((topic, index) => (
                 <button
@@ -395,7 +431,7 @@ export default function Resources({ navigate }: Props) {
               <div className="resources-eyebrow-rule h-px bg-orange" />
               <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Quality Reference</span>
             </div>
-            <h2 className="font-display font-bold text-white text-4xl uppercase mb-8">Certified Processes</h2>
+            <h3 className="font-display font-bold text-white text-4xl uppercase mb-8">Certified Processes</h3>
             <div className="resources-cert-grid">
               {publicCerts.map((cert, index) => (
                 <button
@@ -428,7 +464,7 @@ export default function Resources({ navigate }: Props) {
               <div className="resources-eyebrow-rule h-px bg-orange" />
               <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Documents</span>
             </div>
-            <h2 className="font-display font-bold text-navy text-4xl uppercase mb-3">Available on Request</h2>
+            <h3 className="font-display font-bold text-navy text-4xl uppercase mb-3">Available on Request</h3>
             <p className="text-mid max-w-2xl leading-relaxed mb-10">
               These technical documents are not stored as public files on this website. Contact the {shortName.value} team to request a copy.
             </p>
@@ -475,7 +511,7 @@ export default function Resources({ navigate }: Props) {
         className="bg-orange min-h-screen flex items-center"
       >
         <div className="max-w-[1440px] mx-auto px-6 xl:px-12 text-center">
-          <h2 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">Need Technical Information?</h2>
+          <h1 className="font-display font-bold text-white text-4xl lg:text-5xl uppercase mb-4">Need Technical Information?</h1>
           <p className="text-white/70 max-w-lg mx-auto mb-8">
             Contact our engineering team for product, capability, and manufacturing enquiries.
           </p>

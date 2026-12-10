@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://imapl.co.in/sitemap.xml
+
+# Allow all search engine crawlers
+Disallow:
+
+# Blog and news content (if any)
+# Disallow: /blog/
+
+# Admin and internal paths
+# Disallow: /admin/
+
+# Temporary or development paths
+# Disallow: /dev/

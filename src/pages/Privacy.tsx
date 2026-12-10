@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { useEffect } from 'react'
 import type { NavigateFn, Page } from '../App'
 import { hrefFor, shouldSpaNavigate } from '../nav'
 import LegalReviewBanner from '../components/LegalReviewBanner'
@@ -9,6 +10,43 @@ interface Props {
 }
 
 export default function Privacy({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
+
   const go = (page: Page) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (!shouldSpaNavigate(event)) return
     event.preventDefault()
@@ -29,9 +67,9 @@ export default function Privacy({ navigate }: Props) {
             <div className="w-6 h-px bg-orange" />
             <span className="font-mono text-xs sm:text-sm text-orange uppercase tracking-[0.16em]">Legal</span>
           </div>
-          <h1 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
+          <h2 className="font-display font-black text-white text-5xl lg:text-7xl uppercase leading-none tracking-tight mb-6">
             Privacy
-          </h1>
+          </h2>
           <p className="text-steel max-w-2xl text-lg leading-relaxed">
             This page describes how this website currently handles information. It is a structural draft for owner and legal review, not an approved privacy policy.
           </p>
@@ -53,7 +91,7 @@ export default function Privacy({ navigate }: Props) {
             </section>
 
             <section>
-              <h2 className="font-display font-bold text-white text-3xl uppercase mb-4">Information collected</h2>
+              <h1 className="font-display font-bold text-white text-3xl uppercase mb-4">Information collected</h1>
               <p className="mb-4">If you use the enquiry or quote forms, you may enter:</p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Name, job title, company, country, email, and phone</li>
@@ -64,7 +102,7 @@ export default function Privacy({ navigate }: Props) {
             </section>
 
             <section>
-              <h2 className="font-display font-bold text-white text-3xl uppercase mb-4">How information may be used</h2>
+              <h4 className="font-display font-bold text-white text-3xl uppercase mb-4">How information may be used</h4>
               <p>
                 If you submit Contact or Request a Quote, the company stores the fields you entered so it can respond to the enquiry. If the owner has configured server-side email, a notification may also be sent to that configured address. How the company will use, share, or retain data beyond responding is not defined on this page.
               </p>

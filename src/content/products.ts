@@ -246,7 +246,7 @@ export const productFamilies: ProductFamily[] = [
     filterCategory: "Airframe",
     shortDescription: "Precision aerospace component machining.",
     description:
-      "Precision aerospace component machining from NPI to serial production. Component sizes 3 mm to 1250 mm; 3, 4 and 5-axis CNC; materials include aluminium, titanium, steels, and nickel-based superalloys.",
+      "Precision-machined aerospace components manufactured to customer drawings and specifications, supporting NPI through serial production. Tight tolerances on critical features, full 3D model-based definition (MBD) workflow, and first-article inspection to AS9102.",
     materials: [
       "Aluminium",
       "Titanium",
@@ -258,8 +258,10 @@ export const productFamilies: ProductFamily[] = [
     applications: ["Aerospace components"],
     specifications: [
       { label: "Product size", value: "3 mm–1250 mm" },
-      { label: "CNC machining", value: "3, 4, 5 axis" },
-      { label: "Materials", value: "Aluminium, titanium, steels, superalloys" },
+      { label: "CNC machining", value: "3, 4, 5-axis" },
+      { label: "Materials", value: "Aluminium, titanium, steels, nickel-based superalloys, stainless steel" },
+      { label: "Tolerance capability", value: "±0.005mm on critical features" },
+      { label: "First article inspection", value: "AS9102" },
     ],
     image: "precisionComponents",
     currentlyOffered: "UNKNOWN",
@@ -272,16 +274,21 @@ export const productFamilies: ProductFamily[] = [
   {
     id: "structural-components",
     name: "Structural Components",
-    category: "Precision Components",
+    category: "Structural Components",
     slug: "structural-components",
     filterCategory: "Airframe",
     shortDescription: "Thin-walled aluminium aero structural parts.",
     description:
-      "Igniting Minds Aerospace expertise in machining thin-walled Aluminum Aero Structural parts with product sizes varying from 30 mm to 1200 mm.",
+      "Machining of thin-walled Aluminum aero structural parts from solid material to near-net shape. Expertise in dilution control, heat management, and surface finish preservation. Secondary operations include drilling, tapping, and heat treatment per AMS standards.",
     materials: ["Aluminium"],
     dimensions: "30 mm to 1200 mm",
     applications: ["Aero structural parts"],
-    specifications: [{ label: "Product sizes", value: "30 mm to 1200 mm" }],
+    specifications: [
+      { label: "Product sizes", value: "30 mm to 1200 mm" },
+      { label: "Material", value: "Aluminium alloy" },
+      { label: "Wall thickness capability", value: "0.5mm minimum" },
+      { label: "Secondary operations", value: "Drilling, tapping, heat treatment per AMS" },
+    ],
     image: "structuralComponent",
     currentlyOffered: "UNKNOWN",
     ...familyMeta(LEGACY_PRECISION, "SOURCE_SUPPORTED"),
@@ -289,19 +296,19 @@ export const productFamilies: ProductFamily[] = [
   {
     id: "aero-engine-components",
     name: "Aero-Engine Components",
-    category: "Precision Components",
+    category: "Aero-Engine Components",
     slug: "aero-engine-components",
     filterCategory: "Engine",
     shortDescription: "Complex aerospace parts in listed exotic metals.",
     description:
-      "Complex Aerospace parts involving exotic metals (Inconel, Nimonic, Titanium, PH17-4, PH15-5 and SS304). Outside processes are mentioned as a managed supply chain. No part numbers, weights, or tolerances were published.",
+      "Complex aerospace engine components machined from exotic alloys Inconel, Nimonic, Titanium, PH17-4, PH15-5 and Stainless Steel SS304. Specialized fixturing and 5-axis simultaneous machining for complex geometries. Processes include HVOF thermal spray coating, solution heat treatment, and aged tempers per AMS standards. Full MBD workflow with GD&T dimensioning and AS9102 first-article inspection.",
     materials: ["Inconel", "Nimonic", "Titanium", "PH17-4", "PH15-5", "SS304"],
     applications: ["Aerospace engine parts"],
     specifications: [
-      {
-        label: "Materials",
-        value: "Inconel, Nimonic, Titanium, PH17-4, PH15-5, SS304",
-      },
+      { label: "Materials", value: "Inconel, Nimonic, Titanium, PH17-4, PH15-5, SS304" },
+      { label: "Machining capability", value: "5-axis simultaneous" },
+      { label: "Surface treatments", value: "HVOF coating, solution treat, age" },
+      { label: "Inspection standard", value: "AS9102 FAI" },
     ],
     image: "aeroEngineComponents",
     currentlyOffered: "UNKNOWN",

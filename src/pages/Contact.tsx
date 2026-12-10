@@ -86,7 +86,103 @@ function Arrow() {
 }
 
 export default function Contact({ navigate }: Props) {
+  useEffect(() => {
+    const organization = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "logo": "https://theignitingminds.com/images/brand/imapl-logo.png",
+      "description": "Igniting Minds Aerospace is a precision aerospace manufacturing company in India specializing in aerospace components, aero engine tooling, aircraft tooling, CNC machining and ground support equipment.",
+      "telephone": "+919742239191",
+      "email": "info@imapl.co.in",
+      "sameAs": [
+        "https://in.linkedin.com/company/ignitingmindsaerospaceprivatelimited"
+      ]
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(organization)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(organization)
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  useEffect(() => {
+    const localBusinessIndia = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "73, 6th Main Rd, 3rd Phase, Peenya",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "postalCode": "560058",
+        "addressCountry": "India"
+      },
+      "openingHours": [
+        "Mo-Fr 09:00-18:00"
+      ],
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "telephone": "+919742239191",
+      "priceRange": "₹₹"
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(localBusinessIndia)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(localBusinessIndia)
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  useEffect(() => {
+    const localBusinessUAE = {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ajman, United Arab Emirates",
+        "addressLocality": "Ajman",
+        "addressCountry": "UAE"
+      },
+      "openingHours": [
+        "Mo-Fr 09:00-18:00"
+      ],
+      "name": "IGNITING MINDS AEROSPACE PVT LTD",
+      "url": "https://theignitingminds.com/",
+      "telephone": "+919742239191",
+      "priceRange": "$$"
+    }
+    const existingScript = document.querySelector('script[type="application/ld+json"]')
+    if (existingScript) {
+      existingScript.textContent = JSON.stringify(localBusinessUAE)
+    } else {
+      const script = document.createElement('script')
+      script.type = "application/ld+json"
+      script.textContent = JSON.stringify(localBusinessUAE)
+      document.head.appendChild(script)
+    }
+  }, [])
+
   const formId = useId()
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
+    if (canonical) {
+      canonical.href = window.location.href
+    } else {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = window.location.href
+      document.head.appendChild(link)
+    }
+  }, [])
   const [heroVisible, setHeroVisible] = useState(false)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
   const [contactDetails, setContactDetails] = useState({
@@ -279,7 +375,7 @@ export default function Contact({ navigate }: Props) {
                       </div>
                       <div>
                         <div className="font-mono text-[10px] text-cyan uppercase tracking-[0.18em]">Office</div>
-                        <h2 className="font-display font-bold text-white text-xl uppercase mt-1">{corporateOffice.label}</h2>
+                        <h1 className="font-display font-bold text-white text-xl uppercase mt-1">{corporateOffice.label}</h1>
                       </div>
                     </div>
                     <p className="text-steel text-sm leading-relaxed">
@@ -318,7 +414,7 @@ export default function Contact({ navigate }: Props) {
                     </div>
                     <div>
                       <div className="font-mono text-[10px] text-cyan uppercase tracking-[0.18em]">Business Hours</div>
-                      <h2 className="font-display font-bold text-white text-xl uppercase mt-1">Published Hours</h2>
+                      <h1 className="font-display font-bold text-white text-xl uppercase mt-1">Published Hours</h1>
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -359,7 +455,7 @@ export default function Contact({ navigate }: Props) {
                         <path d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <h2 className="font-display font-bold text-white text-3xl uppercase mb-3">Enquiry Submitted</h2>
+                    <h4 className="font-display font-bold text-white text-3xl uppercase mb-3">Enquiry Submitted</h4>
                     <p className="text-steel max-w-md mx-auto leading-relaxed">
                       Your enquiry has been submitted successfully. The company can use it to respond to you.
                     </p>

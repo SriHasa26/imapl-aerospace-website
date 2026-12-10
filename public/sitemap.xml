@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  
+  <!-- Main website pages -->
+  <url>
+    <loc>https://imapl.co.in/</loc>
+    <changefreq> daily </changefreq>
+    <priority> 1.0 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/about</loc>
+    <changefreq> weekly </changefreq>
+    <priority> 0.8 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/capabilities</loc>
+    <changefreq> weekly </changefreq>
+    <priority> 0.8 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/products</loc>
+    <changefreq> weekly </changefreq>
+    <priority> 0.8 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/industries</loc>
+    <changefreq> weekly </changefreq>
+    <priority> 0.8 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/quality</loc>
+    <changefreq> monthly </changefreq>
+    <priority> 0.6 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/facilities</loc>
+    <changefreq> monthly </changefreq>
+    <priority> 0.6 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/resources</loc>
+    <changefreq> monthly </changefreq>
+    <priority> 0.6 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/careers</loc>
+    <changefreq> monthly </changefreq>
+    <priority> 0.6 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/contact</loc>
+    <changefreq> monthly </changefreq>
+    <priority> 0.6 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/privacy</loc>
+    <changefreq> yearly </changefreq>
+    <priority> 0.3 </priority>
+  </url>
+  <url>
+    <loc>https://imapl.co.in/terms</loc>
+    <changefreq> yearly </changefreq>
+    <priority> 0.3 </priority>
+  </url>
+  
+</urlset>
