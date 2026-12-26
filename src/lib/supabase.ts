@@ -21,7 +21,10 @@ const URL_ENV = "VITE_SUPABASE_URL"
 const KEY_ENV = "VITE_SUPABASE_PUBLISHABLE_KEY"
 
 function readRequiredEnv(name: typeof URL_ENV | typeof KEY_ENV): string {
-  const value = import.meta.env[name]
+  const value =
+    name === URL_ENV
+      ? import.meta.env.VITE_SUPABASE_URL
+      : import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
   if (typeof value !== "string" || value.trim() === "") {
     throw new Error(
       `[supabase] Missing ${name}. Add it to .env.local (see docs/supabase-setup.md). The app will not invent fallback credentials.`,
