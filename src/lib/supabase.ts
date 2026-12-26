@@ -68,21 +68,36 @@ function assertHttpsProjectUrl(url: string): void {
   }
 }
 
-const supabaseUrl = normalizeProjectUrl(readRequiredEnv(URL_ENV))
-const supabasePublishableKey = readRequiredEnv(KEY_ENV)
+let cachedClient: SupabaseClient | null = null
 
-assertHttpsProjectUrl(supabaseUrl)
+function getSupabase(): SupabaseClient {
+  if (cachedClient) return cachedClient
 
-if (isForbiddenBrowserKey(supabasePublishableKey)) {
-  throw new Error(
-    `[supabase] Refusing to initialize: ${KEY_ENV} looks like a secret or service-role key. Use the publishable (browser) key only. Do not put secret keys in VITE_* variables.`,
-  )
+  const supabaseUrl = normalizeProjectUrl(readRequiredEnv(URL_ENV))
+  const supabasePublishableKey = readRequiredEnv(KEY_ENV)
+
+  assertHttpsProjectUrl(supabaseUrl)
+
+  if (isForbiddenBrowserKey(supabasePublishableKey)) {
+    throw new Error(
+      `[supabase] Refusing to initialize: ${KEY_ENV} looks like a secret or service-role key. Use the publishable (browser) key only. Do not put secret keys in VITE_* variables.`,
+    )
+  }
+
+  cachedClient = createClient(supabaseUrl, supabasePublishableKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+    },
+  })
+  return cachedClient
 }
 
-export const supabase: SupabaseClient = createClient(supabaseUrl, supabasePublishableKey, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: false,
+export const supabase: SupabaseClient = new Proxy({} as SupabaseClient, {
+  get(_target, property) {
+    const client = getSupabase()
+    const value = Reflect.get(client, property)
+    return typeof value === 'function' ? value.bind(client) : value
   },
 })
