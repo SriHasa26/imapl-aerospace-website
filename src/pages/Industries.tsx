@@ -168,9 +168,9 @@ export default function Industries({ navigate }: Props) {
               className={`industries-panel ${i % 2 === 0 ? 'industries-panel--light' : 'industries-panel--dark'}`}
               style={{ '--industries-stagger': `${Math.min(i, 4) * 40}ms` } as CSSProperties}
             >
-              <div className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-center ${i % 2 !== 0 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+              <div className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-end ${i % 2 !== 0 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                 <div className="industries-figure relative">
-                  <div className={['industries-figure-well', productWellClass(ind.img)].filter(Boolean).join(' ')}>
+                  <div className={['industries-figure-well', productWellClass(ind.img), 'h-full'].filter(Boolean).join(' ')}>
                     {ind.img && (
                       <img
                         src={ind.img}
