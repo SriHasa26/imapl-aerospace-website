@@ -170,7 +170,7 @@ export default function Industries({ navigate }: Props) {
             >
               <div className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-end ${i % 2 !== 0 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                 <div className="industries-figure relative">
-                  <div className={['industries-figure-well', productWellClass(ind.img), i % 2 === 0 ? 'aspect-[21/15]' : 'aspect-[16/10]'].filter(Boolean).join(' ')}>
+                  <div className={['industries-figure-well', productWellClass(ind.img), i % 2 === 0 ? 'aspect-[21/25]' : 'aspect-[16/10]'].filter(Boolean).join(' ')}>
                     {ind.img && (
                       <img
                         src={ind.img}
