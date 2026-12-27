@@ -296,7 +296,7 @@ const homeCapabilities: Array<{
 
 
 const homeCapabilityHighlights: Array<{ num: string; title: string; detail?: string }> = [
-  { num: '01', title: 'Manufacturing Engineering', detail: 'Process Engineering · CAD/CAM · Inspection Planning' },
+  { num: '01', title: 'Manufacturing Engineering', detail: 'Precision Engineering · CAD/CAM · Inspection Planning' },
   { num: '02', title: 'Precision Machining' },
   { num: '03', title: 'Fabrication' },
   { num: '04', title: 'Assembly' },
